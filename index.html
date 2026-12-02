@@ -3,244 +3,271 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Karim Boudali — Expert en Cybersécurité</title>
-<meta name="description" content="Karim Boudali — Étudiant en Master Expert Cybersécurité (EPSI, Bac+5). Détection SIEM, GRC, Red Team, Cloud Security, IAM. En recherche d'une alternance en cybersécurité pour septembre 2026." />
+<title>Karim Boudali — Analyste SOC · Cybersécurité</title>
+<meta name="description" content="Karim Boudali, analyste SOC N1/N2 en stage et étudiant en Master 2 Expert Cybersécurité (EPSI). Détection, réponse à incident, automatisation. Recherche un stage de fin d'études en Île-de-France." />
 <meta name="author" content="Karim Boudali" />
-<meta property="og:title" content="Karim Boudali — Expert en Cybersécurité" />
-<meta property="og:description" content="Portfolio cybersécurité — détection, GRC, Red Team, Cloud, IAM. Alternance cybersécurité recherchée pour septembre 2026." />
-<link rel="icon" type="image/png" href="avatar.png" />
+<meta property="og:title" content="Karim Boudali — Analyste SOC · Cybersécurité" />
+<meta property="og:description" content="Projets de détection, de réponse à incident et de pentest, parcours et compétences. Stage de fin d'études M2 recherché en Île-de-France." />
 <meta property="og:type" content="website" />
+<meta name="theme-color" content="#0b0f14" />
+<script>
+  // Thème appliqué avant l'affichage pour éviter un flash : "dark", "light" ou "auto" (suit l'appareil).
+  (function(){
+    var pref = 'auto';
+    try { pref = localStorage.getItem('theme') || 'auto'; } catch(e){}
+    var light = pref === 'light' || (pref === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
+    document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+  })();
+</script>
+<link rel="icon" type="image/png" href="avatar.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#ede7db;
-    --bg-2:#e7e0d2;
-    --card:#fbf8f1;
-    --ink:#1b2a30;
-    --ink-italic:#26484f;
-    --body:#454e53;
-    --muted:#928c7d;
-    --accent:#b5502e;
-    --accent-soft:#f6ddd0;
-    --navy:#1c3540;
-    --dark:#14171a;
-    --line:rgba(27,42,48,.14);
-    --line-soft:rgba(27,42,48,.08);
-    --tag-bg:#efeade;
-    --tag-border:rgba(27,42,48,.18);
-    --green-bg:#d0e2cf;
-    --green-tx:#3f6a48;
-    --grey-bg:#e1ddd1;
-    --grey-tx:#6b675b;
-    --maxw:1180px;
+    --bg:#0b0f14;
+    --bg-2:#0f141b;
+    --panel:#121921;
+    --panel-2:#161f29;
+    --line:#212c38;
+    --line-2:#2b3846;
+    --text:#d7dee6;
+    --muted:#8593a3;
+    --dim:#5c6a7a;
+    --head:#f1f5f9;
+    --accent:#53d1b6;
+    --accent-dim:rgba(83,209,182,.12);
+    --warn:#f2b84b;
+    --warn-dim:rgba(242,184,75,.12);
+    --accent-line:rgba(83,209,182,.3);
+    --accent-faint:rgba(83,209,182,.05);
+    --warn-line:rgba(242,184,75,.3);
+    --header-bg:rgba(11,15,20,.85);
+    --shadow:0 30px 60px -30px rgba(0,0,0,.7);
+    --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+    --sans:"IBM Plex Sans",system-ui,sans-serif;
+    --maxw:1120px;
+    color-scheme:dark;
   }
+  :root[data-theme="light"]{
+    --bg:#f5f7fa;
+    --bg-2:#eef1f5;
+    --panel:#ffffff;
+    --panel-2:#f2f5f8;
+    --line:#dde3ea;
+    --line-2:#c5cfda;
+    --text:#26313d;
+    --muted:#566472;
+    --dim:#76838f;
+    --head:#0c1622;
+    --accent:#0b7a66;
+    --accent-dim:rgba(11,122,102,.09);
+    --warn:#9a5b00;
+    --warn-dim:rgba(154,91,0,.09);
+    --accent-line:rgba(11,122,102,.32);
+    --accent-faint:rgba(11,122,102,.05);
+    --warn-line:rgba(154,91,0,.3);
+    --header-bg:rgba(245,247,250,.85);
+    --shadow:0 24px 50px -30px rgba(15,30,50,.25);
+    color-scheme:light;
+  }
+
+  /* theme switch */
+  .theme{display:inline-flex;border:1px solid var(--line-2);border-radius:7px;overflow:hidden}
+  .theme button{background:none;border:none;color:var(--muted);font-family:var(--mono);font-size:12px;padding:6px 10px;cursor:pointer;transition:color .15s,background .15s}
+  .theme button+button{border-left:1px solid var(--line-2)}
+  .theme button:hover{color:var(--head)}
+  .theme button[aria-pressed="true"]{background:var(--accent-dim);color:var(--accent)}
+  .nav-right{display:flex;align-items:center;gap:22px}
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
   body{
-    background:var(--bg);
-    color:var(--body);
-    font-family:"Space Grotesk",system-ui,sans-serif;
-    font-size:17px;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+    background:var(--bg);color:var(--text);
+    font-family:var(--sans);font-size:16.5px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px}
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:56px 56px;opacity:.18;
+    mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 70%);
+  }
   a{color:inherit;text-decoration:none}
-  h1,h2,h3{font-family:"Fraunces",Georgia,serif;color:var(--ink);font-weight:400;line-height:1.05}
-  .serif-i{font-style:italic;color:var(--ink-italic)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  h1,h2,h3{color:var(--head);font-weight:600;line-height:1.15;letter-spacing:-.01em}
+  .mono{font-family:var(--mono)}
+  .accent{color:var(--accent)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 
-  /* ---- eyebrow / mono labels ---- */
-  .eyebrow{
-    font-family:"Space Mono",monospace;
-    font-size:13px;letter-spacing:.18em;text-transform:uppercase;
-    color:var(--accent);display:flex;align-items:center;gap:12px;
-  }
-  .eyebrow .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
-  .label{
-    font-family:"Space Mono",monospace;
-    font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
-  }
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:var(--header-bg);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-family:var(--mono);font-size:14.5px;color:var(--muted)}
+  .brand b{color:var(--accent);font-weight:500}
+  .brand .cur{display:inline-block;width:8px;height:15px;background:var(--accent);vertical-align:-2px;margin-left:4px;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .nav-links{display:flex;align-items:center;gap:28px;font-family:var(--mono);font-size:13.5px}
+  .nav-links a{color:var(--muted);transition:color .15s}
+  .nav-links a:hover{color:var(--head)}
+  .nav-links a.cv{color:var(--bg);background:var(--accent);padding:7px 14px;border-radius:6px;font-weight:500}
+  .nav-links a.cv:hover{color:var(--bg);filter:brightness(1.1)}
+  .burger{display:none;background:none;border:1px solid var(--line-2);border-radius:6px;color:var(--text);font-family:var(--mono);font-size:13px;padding:6px 10px;cursor:pointer}
 
-  /* ---- header ---- */
-  header{
-    position:sticky;top:0;z-index:50;
-    background:rgba(237,231,219,.82);backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
-  .brand{display:flex;align-items:baseline;gap:14px}
-  .brand .name{font-family:"Fraunces",serif;font-size:22px;color:var(--ink);letter-spacing:.01em}
-  .brand .tag{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
-  .nav-links{display:flex;align-items:center;gap:34px}
-  .nav-links a{font-size:16px;color:var(--body);transition:color .2s}
-  .nav-links a:hover{color:var(--accent)}
-  .lang{
-    font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.12em;
-    border:1px solid var(--line);padding:8px 14px;border-radius:7px;color:var(--body);
-    background:transparent;cursor:pointer;transition:all .2s;
-  }
-  .lang:hover{border-color:var(--ink);color:var(--ink)}
-  .burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px}
-  .burger span{width:24px;height:2px;background:var(--ink);display:block}
+  /* hero */
+  .hero{padding:84px 0 72px}
+  .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+  .who{display:flex;align-items:center;gap:20px;margin-bottom:30px}
+  .photo{width:84px;height:84px;border-radius:50%;object-fit:cover;object-position:50% 42%;border:2px solid var(--line-2);flex:none;background:#e9edf1}
+  .status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;color:var(--accent);background:var(--accent-dim);border:1px solid var(--accent-line);padding:7px 13px;border-radius:999px}
+  .status .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 var(--accent-line);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 var(--accent-line)}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  .prompt{font-family:var(--mono);font-size:14px;color:var(--dim);margin-bottom:10px}
+  .prompt b{color:var(--accent);font-weight:500}
+  .hero h1{font-size:clamp(42px,6.4vw,72px)}
+  .hero .role{font-size:clamp(19px,2.2vw,23px);color:var(--muted);margin-top:12px;font-weight:400}
+  .hero .role strong{color:var(--text);font-weight:500}
+  .lead{margin-top:26px;max-width:560px;color:var(--text)}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{font-family:var(--mono);font-size:13.5px;padding:11px 18px;border-radius:7px;border:1px solid var(--line-2);color:var(--text);transition:all .15s;display:inline-flex;align-items:center;gap:8px}
+  .btn:hover{border-color:var(--accent);color:var(--head)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:500}
+  .btn.primary:hover{filter:brightness(1.1);color:var(--bg)}
+  .btn .rank{font-size:11.5px;color:var(--accent);background:var(--accent-dim);border:1px solid var(--accent-line);padding:1px 7px;border-radius:4px}
 
-  /* ---- hero ---- */
-  .hero{padding:78px 0 96px}
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
-  .avatar{
-    width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:50% 42%;
-    background:var(--card);border:1px solid var(--line);
-    box-shadow:0 12px 30px -16px rgba(27,42,48,.5);margin-bottom:26px;display:block;
-  }
-  .hero h1{font-size:clamp(48px,7vw,92px);letter-spacing:-.01em;margin:26px 0 0}
-  .hero h1 .line2{display:block}
-  .hero-lead{
-    max-width:520px;margin-top:34px;font-size:19px;color:var(--body);
-  }
-  .btn-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-  .btn{
-    font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:15px;
-    padding:14px 26px;border-radius:9px;border:1px solid var(--line);
-    background:transparent;color:var(--ink);cursor:pointer;transition:all .2s;display:inline-block;
-  }
-  .btn:hover{border-color:var(--ink);transform:translateY(-2px)}
-  .btn.primary{background:var(--dark);color:#f4f0e7;border-color:var(--dark)}
-  .btn.primary:hover{background:#000}
+  /* writeups */
+  .wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .wcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+  .wcard:hover{border-color:var(--line-2);transform:translateY(-2px)}
+  .wtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .wsrc{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+  .wcard h3{font-size:18px;margin-bottom:8px}
+  .wcard p{color:var(--muted);font-size:14.5px;flex:1}
+  .wfoot{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+  .wlink{font-family:var(--mono);font-size:13px;color:var(--accent)}
+  .wlink:hover{text-decoration:underline}
 
-  /* ---- en bref card ---- */
-  .brief{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px 34px;
-  }
-  .brief .label{margin-bottom:8px}
-  .brief-row{
-    display:flex;justify-content:space-between;align-items:baseline;gap:18px;
-    padding:17px 0;border-bottom:1px solid var(--line-soft);
-  }
-  .brief-row:last-child{border-bottom:none}
-  .brief-row .k{color:var(--muted);font-size:15px}
-  .brief-row .v{color:var(--ink);font-weight:500;text-align:right;font-size:16px}
+  /* certifications */
+  .certs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+  .cert{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+  .cert .date{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .cert h3{font-size:16.5px;margin:6px 0 2px}
+  .cert .org{color:var(--muted);font-size:14.5px}
+  .cert .wip{color:var(--warn)}
 
-  /* ---- section shell ---- */
-  section{padding:70px 0}
-  .sec-head{margin-bottom:22px}
-  .sec-head .eyebrow{color:var(--accent);margin-bottom:16px}
-  .sec-head h2{font-size:clamp(38px,5.4vw,60px)}
-  .sec-sub{max-width:520px;color:var(--body);margin-top:22px}
-  .rule{height:1px;background:var(--line);margin:34px 0 0}
+  .term{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-family:var(--mono);font-size:13.5px;box-shadow:var(--shadow)}
+  .term-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--panel-2)}
+  .term-bar i{width:10px;height:10px;border-radius:50%;background:var(--line-2);display:block}
+  .term-bar span{margin-left:8px;color:var(--dim);font-size:12px}
+  .term-body{padding:18px 20px 20px}
+  .term-body .cmd{color:var(--dim);margin-bottom:12px}
+  .term-body .cmd b{color:var(--accent);font-weight:500}
+  .kv{display:grid;grid-template-columns:112px 1fr;gap:9px 12px}
+  .kv .k{color:var(--dim)}
+  .kv .v{color:var(--text)}
 
-  /* ---- filter tabs ---- */
-  .tabs{display:flex;flex-wrap:wrap;gap:12px;margin:34px 0 40px}
-  .tab{
-    font-family:"Space Mono",monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
-    padding:12px 20px;border-radius:9px;border:1px solid var(--line);background:transparent;
-    color:var(--body);cursor:pointer;transition:all .18s;
-  }
-  .tab .n{color:var(--muted)}
-  .tab:hover{border-color:var(--ink)}
-  .tab.active{background:var(--dark);color:#f4f0e7;border-color:var(--dark)}
-  .tab.active .n{color:#b9b1a2}
+  /* sections */
+  section{padding:76px 0}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
+  .sec-num{font-family:var(--mono);font-size:13px;color:var(--accent)}
+  .sec-head h2{font-size:clamp(28px,3.6vw,38px)}
+  .sec-sub{color:var(--muted);max-width:640px;margin-bottom:38px}
 
-  /* ---- project grid ---- */
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:32px 34px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;
-  }
-  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(27,42,48,.35)}
-  .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}
-  .card-cat{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  .badge{
-    font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
-    padding:6px 11px;border-radius:6px;white-space:nowrap;
-  }
-  .badge.encours{background:var(--accent-soft);color:var(--accent)}
-  .badge.prevu{background:var(--grey-bg);color:var(--grey-tx)}
-  .badge.realise{background:var(--green-bg);color:var(--green-tx)}
-  .card h3{font-size:27px;line-height:1.12;margin-bottom:18px}
-  .card p{font-size:16px;color:var(--body);flex:1}
-  .card-foot{
-    display:flex;justify-content:space-between;align-items:center;gap:16px;
-    margin-top:26px;padding-top:20px;border-top:1px solid var(--line-soft);
-  }
-  .card-tech{font-family:"Space Mono",monospace;font-size:12.5px;color:var(--muted);letter-spacing:.02em}
-  .detail{font-family:"Space Mono",monospace;font-size:13px;color:var(--accent);white-space:nowrap;transition:transform .2s}
-  .detail:hover{transform:translateX(3px)}
+  /* featured projects */
+  .projects{display:flex;flex-direction:column;gap:22px}
+  .proj{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:32px 34px;transition:border-color .2s}
+  .proj:hover{border-color:var(--line-2)}
+  .proj-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+  .pill{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:4px 10px;border-radius:5px;border:1px solid var(--line-2);color:var(--muted)}
+  .pill.ok{color:var(--accent);border-color:var(--accent-line);background:var(--accent-dim)}
+  .pill.wip{color:var(--warn);border-color:var(--warn-line);background:var(--warn-dim)}
+  .proj h3{font-size:25px;margin-bottom:4px}
+  .proj .tagline{color:var(--muted);font-size:16px;margin-bottom:18px}
+  .proj-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px}
+  .proj p{color:var(--text)}
+  .points{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .points li{position:relative;padding-left:20px;font-size:15.5px}
+  .points li::before{content:"›";position:absolute;left:2px;top:-1px;color:var(--accent);font-family:var(--mono);font-weight:600}
+  .proj-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+  .stack{display:flex;flex-wrap:wrap;gap:7px}
+  .stack span{font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--bg-2);border:1px solid var(--line);border-radius:5px;padding:3px 9px}
+  .links{display:flex;gap:16px;font-family:var(--mono);font-size:13px}
+  .links a{color:var(--accent)}
+  .links a:hover{text-decoration:underline}
 
-  /* ---- parcours ---- */
-  .sub-label{font-family:"Space Mono",monospace;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:44px 0 30px}
-  .timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:34px;display:flex;flex-direction:column;gap:46px}
-  .tl-item{position:relative}
-  .tl-item::before{
-    content:"";position:absolute;left:-42px;top:6px;width:12px;height:12px;border-radius:50%;
-    background:var(--ink);border:3px solid var(--bg);
-  }
-  .tl-date{font-family:"Space Mono",monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-  .tl-item h3{font-size:26px;margin-bottom:6px}
-  .tl-org{color:var(--muted);font-size:16px;margin-bottom:14px}
-  .tl-item p{max-width:820px;font-size:16px}
+  .proj.feature{border-color:var(--accent-line);background:linear-gradient(180deg,var(--accent-faint),transparent 40%),var(--panel)}
+  .flow{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--mono);font-size:12.5px}
+  .flow span{background:var(--bg-2);border:1px solid var(--line);border-radius:5px;padding:5px 10px;color:var(--text)}
+  .flow em{color:var(--dim);font-style:normal}
 
-  .edu-grid{display:flex;flex-direction:column;gap:20px}
-  .edu{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 34px}
-  .edu .tl-date{margin-bottom:14px}
-  .edu h3{font-size:26px;margin-bottom:6px}
-  .edu .tl-org{margin-bottom:0}
+  /* compact lists (school projects / labs) */
+  .sub-title{font-family:var(--mono);font-size:13px;color:var(--muted);margin:54px 0 18px;letter-spacing:.04em}
+  .rows{border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:24px;align-items:baseline;padding:20px 4px;border-bottom:1px solid var(--line)}
+  .row h4{color:var(--head);font-size:16.5px;font-weight:500}
+  .row p{color:var(--muted);font-size:15px}
+  .row .stack{justify-content:flex-end}
 
-  .rythme{
-    background:var(--navy);color:#e7ede9;border-radius:14px;padding:44px 48px;margin-top:46px;
-  }
-  .rythme .label{color:#8aa0a6;margin-bottom:16px}
-  .rythme p{font-size:20px;max-width:820px;color:#e7ede9}
+  /* experience */
+  .exp{display:flex;flex-direction:column}
+  .job{display:grid;grid-template-columns:190px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .job:first-child{border-top:1px solid var(--line)}
+  .job .date{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:3px}
+  .job h3{font-size:19px}
+  .job .org{color:var(--accent);font-family:var(--mono);font-size:13.5px;margin:3px 0 10px}
+  .job p{color:var(--text);font-size:15.5px;max-width:700px}
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+  .edu-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+  .edu-card .date{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+  .edu-card h3{font-size:18px;margin:6px 0 2px}
+  .edu-card .org{color:var(--muted);font-size:15px}
 
-  /* ---- competences ---- */
-  .skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  .skill-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px}
-  .skill-card h3{font-size:25px;margin-bottom:22px}
-  .chips{display:flex;flex-wrap:wrap;gap:11px}
-  .chip{
-    font-family:"Space Mono",monospace;font-size:13.5px;color:var(--body);
-    background:var(--tag-bg);border:1px solid var(--tag-border);border-radius:8px;padding:9px 15px;
-  }
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skill{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px}
+  .skill h3{font-size:16px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .skill h3 .mono{color:var(--accent);font-size:13px;font-weight:500}
+  .skill .stack span{font-size:12.5px;color:var(--text)}
 
-  /* ---- contact ---- */
-  .contact{background:var(--dark);color:#e9e5db;border-radius:16px;padding:64px 60px;margin-bottom:8px}
-  .contact h2{color:#f4f0e7;font-size:clamp(40px,6vw,64px)}
-  .contact-lead{max-width:440px;color:#a8a49a;margin-top:20px;font-size:18px}
-  .contact-rows{margin-top:52px}
-  .c-row{
-    display:flex;justify-content:space-between;align-items:baseline;gap:18px;
-    padding:22px 0;border-bottom:1px solid rgba(255,255,255,.1);
-  }
-  .c-row .label{color:#77736a}
-  .c-row a,.c-row span.val{color:#f4f0e7;font-weight:500;font-size:18px;transition:color .2s}
-  .c-row a:hover{color:var(--accent)}
+  /* contact */
+  .contact{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:52px 48px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .contact h2{font-size:clamp(30px,4vw,42px)}
+  .contact .lead{color:var(--muted);margin-top:14px}
+  .clist{display:flex;flex-direction:column;font-family:var(--mono);font-size:14px}
+  .clist a{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);transition:color .15s}
+  .clist a:first-child{border-top:1px solid var(--line)}
+  .clist a span:first-child{color:var(--dim)}
+  .clist a span:last-child{color:var(--text)}
+  .clist a:hover span:last-child{color:var(--accent)}
 
-  /* ---- footer ---- */
-  footer{padding:44px 0 60px}
-  .foot{display:flex;justify-content:space-between;font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  footer{padding:40px 0 56px;font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-  /* ---- responsive ---- */
-  @media(max-width:900px){
-    .hero-grid{grid-template-columns:1fr;gap:40px}
-    .grid,.skill-grid{grid-template-columns:1fr}
+  /* responsive */
+  @media(max-width:920px){
+    .hero-grid,.proj-grid,.contact{grid-template-columns:1fr}
+    .hero-grid{gap:40px}
+    .skills,.certs,.wgrid{grid-template-columns:1fr 1fr}
+    .row{grid-template-columns:1fr;gap:6px}
+    .row .stack{justify-content:flex-start}
     .nav-links{display:none}
-    .burger{display:flex}
-    .nav-links.open{
-      display:flex;flex-direction:column;position:absolute;top:74px;left:0;right:0;
-      background:var(--bg);border-bottom:1px solid var(--line);padding:24px 32px;gap:22px;align-items:flex-start;
-    }
-    .contact{padding:44px 28px}
-    .rythme{padding:34px 28px}
+    .burger{display:block}
+    .nav-links.open{display:flex;flex-direction:column;align-items:flex-start;gap:18px;position:absolute;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:22px 28px}
   }
-  @media(max-width:560px){
+  @media(max-width:620px){
     .wrap{padding:0 20px}
-    body{font-size:16px}
-    .brief{padding:26px}
-    .card{padding:26px}
-    .foot{flex-direction:column;gap:8px}
-    .c-row{flex-direction:column;gap:4px;align-items:flex-start}
-    .c-row .val,.c-row a{text-align:left}
+    .hero{padding:56px 0 48px}
+    .skills,.edu,.certs,.wgrid{grid-template-columns:1fr}
+    .job{grid-template-columns:1fr;gap:6px}
+    .proj{padding:24px 22px}
+    .contact{padding:34px 24px}
+    .kv{grid-template-columns:96px 1fr}
+    .theme .lbl{display:none}
+    .theme button{padding:6px 11px;font-size:14px}
+    .nav-right{gap:12px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
   }
 </style>
 </head>
@@ -248,49 +275,63 @@
 
 <header>
   <div class="wrap nav">
-    <a href="#top" class="brand">
-      <span class="name">Karim Boudali</span>
-      <span class="tag">Cybersécurité</span>
-    </a>
+    <a href="#top" class="brand"><b>karim@boudali</b>:~$<span class="cur"></span></a>
     <nav class="nav-links" id="navlinks">
-      <a href="#projets">Projets</a>
-      <a href="#parcours">Parcours</a>
-      <a href="#competences">Compétences</a>
-      <a href="#contact">Contact</a>
-      <button class="lang" id="langBtn">FR</button>
+      <a href="#projets">projets</a>
+      <a href="#writeups">writeups</a>
+      <a href="#parcours">parcours</a>
+      <a href="#competences">compétences</a>
+      <a href="#contact">contact</a>
+      <a class="cv" href="CV_Karim_Boudali_SOC.pdf" target="_blank" rel="noopener">CV.pdf</a>
     </nav>
-    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-right">
+      <div class="theme" role="group" aria-label="Thème">
+        <button type="button" data-theme-choice="dark" title="Thème sombre" aria-label="Thème sombre">☾<span class="lbl"> sombre</span></button>
+        <button type="button" data-theme-choice="light" title="Thème clair" aria-label="Thème clair">☀<span class="lbl"> clair</span></button>
+        <button type="button" data-theme-choice="auto" title="Suivre le thème de l'appareil" aria-label="Thème de l'appareil">◐<span class="lbl"> appareil</span></button>
+      </div>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">menu</button>
+    </div>
   </div>
 </header>
 
-<a id="top"></a>
+<main id="top">
 
 <!-- HERO -->
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <img class="avatar" src="avatar.png" alt="Avatar de Karim Boudali" />
-      <div class="eyebrow"><span class="dot"></span>Recherche une alternance — Septembre 2026</div>
-      <h1>Expert en Cybersécurité<span class="line2 serif-i">en construction.</span></h1>
+      <div class="who">
+        <img class="photo" src="avatar.png" alt="Avatar de Karim Boudali" />
+        <span class="status"><span class="dot"></span>Recherche un stage de fin d'études · Île-de-France</span>
+      </div>
+      <div class="prompt"><b>$</b> whoami</div>
+      <h1>Karim Boudali</h1>
+      <p class="role"><strong>Analyste SOC N1/N2</strong> · Master 2 Expert Cybersécurité</p>
+      <p class="lead">Deux ans d'expérience en sécurité opérationnelle, entre alternance et stages. Aujourd'hui analyste SOC chez IPPSO : je qualifie des alertes sous Sekoia.io, traite des incidents sous DFIR-IRIS et automatise des tâches SOC avec n8n. À côté, je construis mes propres outils de détection et je pratique le pentest sur TryHackMe et HackerOne. Je cherche un stage de fin d'études en SOC, CERT/CSIRT ou DFIR.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projets">Voir les projets ↓</a>
+        <a class="btn" href="CV_Karim_Boudali_SOC.pdf" target="_blank" rel="noopener">Télécharger le CV</a>
+        <a class="btn" href="https://github.com/Karimbdl" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/karim-boudali" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://tryhackme.com/p/Tenzhen21" target="_blank" rel="noopener">TryHackMe <span class="rank">top 7%</span> ↗</a>
+      </div>
     </div>
-    <aside class="brief">
-      <div class="label">En bref</div>
-      <div class="brief-row"><span class="k">Niveau</span><span class="v">Master Expert Cyber (Bac+5)</span></div>
-      <div class="brief-row"><span class="k">École</span><span class="v">EPSI Montpellier</span></div>
-      <div class="brief-row"><span class="k">Expérience</span><span class="v">1 an d'alternance + 2 stages</span></div>
-      <div class="brief-row"><span class="k">Recherche</span><span class="v">Alternance Cybersécurité — 1 an</span></div>
-      <div class="brief-row"><span class="k">Rythme</span><span class="v">2 semaines entreprise / 1 école</span></div>
-      <div class="brief-row"><span class="k">Disponible</span><span class="v">Septembre 2026</span></div>
-      <div class="brief-row"><span class="k">Mobilité</span><span class="v">Châtillon — Permis B</span></div>
-    </aside>
-  </div>
-  <div class="wrap">
-    <p class="hero-lead">Étudiant en Master Expert Cybersécurité à l'EPSI, après un Bachelor Administration Systèmes, Réseaux et Bases de données. Un an d'alternance en équipe sécurité sur la qualification d'incidents SIEM, la gestion des accès et la rédaction de RETEX. Je cherche une alternance d'un an en SOC à partir de septembre 2026.</p>
-    <div class="btn-row">
-      <a class="btn primary" href="mailto:karim.bdl1@outlook.fr">M'écrire</a>
-      <a class="btn" href="https://github.com/Karimbdl" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/karim-boudali" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://tryhackme.com/p/Tenzhen21" target="_blank" rel="noopener">TryHackMe</a>
+
+    <div class="term" role="region" aria-label="Profil en bref">
+      <div class="term-bar"><i></i><i></i><i></i><span>profil.txt</span></div>
+      <div class="term-body">
+        <div class="cmd"><b>$</b> cat profil.txt</div>
+        <div class="kv">
+          <span class="k">poste</span><span class="v">Analyste SOC N1/N2 (stage), IPPSO</span>
+          <span class="k">formation</span><span class="v">Master 2 Expert Cyber, EPSI (Bac+5, 2027)</span>
+          <span class="k">expérience</span><span class="v">2 ans : alternance + 3 stages</span>
+          <span class="k">recherche</span><span class="v">Stage de fin d'études · SOC / CERT / DFIR</span>
+          <span class="k">lieu</span><span class="v">Châtillon (92) · permis B</span>
+          <span class="k">langues</span><span class="v">français, anglais B2</span>
+          <span class="k">thm</span><span class="v"><a class="accent" href="https://tryhackme.com/p/Tenzhen21" target="_blank" rel="noopener">Tenzhen21 · top 7% ↗</a></span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -298,24 +339,125 @@
 <!-- PROJETS -->
 <section id="projets">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow" style="color:var(--accent)">01 — Projets</div>
-      <h2>Ce sur quoi je travaille</h2>
-      <p class="sec-sub">Quinze projets répartis sur cinq domaines. Chaque fiche indique honnêtement où j'en suis : réalisé ou en cours. Une page dédiée détaillera bientôt chacun d'eux.</p>
-      <div class="rule"></div>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Projets</h2></div>
+    <p class="sec-sub">Les trois premiers ont leur code public, avec un README qui explique l'architecture, les choix techniques et les limites connues.</p>
+
+    <div class="projects">
+
+      <!-- RESILIENCE-ALPHA -->
+      <article class="proj feature">
+        <div class="proj-top">
+          <span class="pill ok">Démo jouée de bout en bout</span>
+          <span class="pill">Projet d'équipe · Workshop national Bac+5 EPSI / myDiL</span>
+          <span class="pill">oct. 2026 · 4 jours</span>
+        </div>
+        <h3>RESILIENCE-ALPHA</h3>
+        <p class="tagline">Une plateforme de paiement qui détecte seule une attaque, se répare et prouve qu'elle fonctionne à nouveau.</p>
+        <div class="proj-grid">
+          <p>Néobanque fictive d'environ 23 conteneurs, attaquée depuis une VM Kali avec des règles d'engagement : nmap, ffuf, gobuster, nikto, sqlmap, Hydra. Le WAF bloque en première ligne, un détecteur IsolationForest lit 12 indicateurs Prometheus et classe l'incident, puis un moteur applique le playbook adapté. La reprise n'est validée que si un paiement témoin passe et que le grand livre reste cohérent. Lors de la démo, deux incidents distincts ont été détectés, classés et remédiés sans intervention humaine.</p>
+          <ul class="points">
+            <li>WAF ModSecurity (OWASP CRS), rate limiting, JWT RS256 + MFA TOTP, conteneurs non-root</li>
+            <li>Supervision Prometheus, Loki et Grafana (vue SOC), secrets dans HashiCorp Vault</li>
+            <li>Un vrai bug de concurrence (mise à jour perdue) découvert sur le grand livre, puis corrigé</li>
+            <li>Analyse EBIOS RM, PCA/PRA (RTO &lt; 5 min), écarts NIS2 et DORA</li>
+          </ul>
+        </div>
+        <div class="flow" aria-label="Chaîne de la démonstration">
+          <span>attaque Kali</span><em>→</em><span>WAF 403 / 429</span><em>→</em><span>détection ML</span><em>→</em><span>playbook</span><em>→</em><span>paiement témoin OK</span>
+        </div>
+        <div class="proj-foot">
+          <div class="stack"><span>Docker</span><span>ModSecurity</span><span>scikit-learn</span><span>Prometheus</span><span>Loki</span><span>Grafana</span><span>Vault</span><span>PostgreSQL</span></div>
+          <div class="links"><a href="https://github.com/Karimbdl/Workshop-i2-grp14" target="_blank" rel="noopener">code ↗</a></div>
+        </div>
+      </article>
+
+      <!-- CamSweep -->
+      <article class="proj">
+        <div class="proj-top">
+          <span class="pill wip">En cours · v2</span>
+          <span class="pill">Projet personnel</span>
+        </div>
+        <h3>CamSweep</h3>
+        <p class="tagline">Détecteur de caméras de surveillance cachées sur un réseau local.</p>
+        <div class="proj-grid">
+          <p>Plusieurs capteurs indépendants observent le réseau et émettent des observations dans un format commun, rattachées à une adresse MAC. Un moteur de fusion les corrèle comme le ferait un SIEM et calcule un score de confiance par appareil. La v2 ajoute un capteur physique WiFi sur ESP32 pour repérer les caméras qui ne sont pas sur le réseau scanné.</p>
+          <ul class="points">
+            <li>Découverte ONVIF WS-Discovery, mDNS, sonde de ports et confirmation RTSP réelle</li>
+            <li>Fusion probabiliste (noisy-OR) : plusieurs signaux faibles n'atteignent jamais « confirmé »</li>
+            <li>Règles anti-faux-positifs : passerelle par défaut, motif imprimante</li>
+            <li>Limites documentées : caméras SD seules, VLAN séparés, MAC aléatoires</li>
+          </ul>
+        </div>
+        <div class="proj-foot">
+          <div class="stack"><span>Python</span><span>ONVIF</span><span>RTSP</span><span>mDNS</span><span>ESP32</span><span>pytest</span></div>
+          <div class="links"><a href="https://github.com/Karimbdl/CamSweep" target="_blank" rel="noopener">code ↗</a></div>
+        </div>
+      </article>
+
+      <!-- Seahawks -->
+      <article class="proj">
+        <div class="proj-top">
+          <span class="pill ok">Réalisé</span>
+          <span class="pill">Projet EPSI</span>
+        </div>
+        <h3>Seahawks : Harvester + Nester</h3>
+        <p class="tagline">Supervision réseau distribuée : des sondes sur le terrain, un serveur central.</p>
+        <div class="proj-grid">
+          <p>Harvester est une sonde avec interface graphique qui cartographie un sous-réseau, mesure la latence et surveille ses propres ressources. Elle remonte ses résultats par API REST à Nester, un serveur Flask qui agrège plusieurs sondes et affiche l'état de tout le parc sur un dashboard web.</p>
+          <ul class="points">
+            <li>Scans nmap au choix : rapide, TCP Connect, SYN, UDP ; plage de ports configurable</li>
+            <li>Latence LAN par hôte et WAN, CPU / mémoire / disque via psutil</li>
+            <li>Scan automatique horaire, export CSV, journalisation et historique JSON</li>
+            <li>Intégration continue GitLab CI sur les deux dépôts</li>
+          </ul>
+        </div>
+        <div class="proj-foot">
+          <div class="stack"><span>Python</span><span>PyQt5</span><span>nmap</span><span>Flask</span><span>SQL</span><span>GitLab CI</span></div>
+          <div class="links">
+            <a href="https://github.com/Karimbdl/SHarver" target="_blank" rel="noopener">sonde ↗</a>
+            <a href="https://github.com/Karimbdl/seaHawks-nester" target="_blank" rel="noopener">serveur ↗</a>
+          </div>
+        </div>
+      </article>
     </div>
 
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-cat="all">Tout <span class="n">15</span></button>
-      <button class="tab" data-cat="soc">SOC &amp; Détection <span class="n">3</span></button>
-      <button class="tab" data-cat="grc">GRC <span class="n">3</span></button>
-      <button class="tab" data-cat="red">Red Team <span class="n">3</span></button>
-      <button class="tab" data-cat="cloud">Cloud Security <span class="n">3</span></button>
-      <button class="tab" data-cat="iam">IAM <span class="n">3</span></button>
+    <div class="sub-title">// autres projets</div>
+    <div class="rows">
+      <div class="row">
+        <h4>Lab Purple Team · Detection-as-code <span class="pill wip" style="margin-left:6px">en cours</span></h4>
+        <p>Active Directory de test (Windows Server Core, Kali) relié à un SIEM Wazuh hébergé sur Oracle Cloud. Règles Sigma mappées MITRE ATT&amp;CK (Kerberoasting T1558.003), validées automatiquement en CI.</p>
+        <div class="stack"><span>Wazuh</span><span>Sigma</span><span>GitHub Actions</span><span>Oracle Cloud</span></div>
+      </div>
+      <div class="row">
+        <h4>Analyse d'une infection LummaC2</h4>
+        <p>Étude de cas sur l'infostealer : chaîne d'infection, vol de cookies et pass-the-cookie, mapping ATT&amp;CK, règles de chasse et playbook de réponse (confinement, identités).</p>
+        <div class="stack"><span>DFIR</span><span>MITRE ATT&amp;CK</span><span>threat hunting</span></div>
+      </div>
+      <div class="row">
+        <h4>Programme VDP HackerOne</h4>
+        <p>Reconnaissance passive (92 sous-domaines, httpx) réduite au périmètre autorisé, puis méthodologie IDOR sur une SPA React : deux comptes de test, cartographie des API, substitution d'identifiants.</p>
+        <div class="stack"><span>Burp Suite</span><span>httpx</span><span>IDOR</span><span>API REST</span></div>
+      </div>
+      <div class="row">
+        <h4>Cockpit de chasse</h4>
+        <p>Outil web d'aide au bug bounty : import d'exports Burp et HAR, repérage des endpoints qui portent des identifiants, brouillons de rapports HackerOne.</p>
+        <div class="stack"><span>Burp</span><span>HAR</span><span>outil web</span></div>
+      </div>
     </div>
 
-    <div class="grid" id="grid">
-      <!-- cards injected by JS -->
+
+  </div>
+</section>
+
+<!-- WRITEUPS -->
+<section id="writeups">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Writeups</h2></div>
+    <p class="sec-sub">Machines TryHackMe et rooms du parcours Jr Penetration Tester, refaites étape par étape : ce que je scanne, pourquoi je suis une piste, les commandes, puis la remédiation et les traces laissées côté défense.</p>
+    <div class="wgrid" id="wgrid"></div>
+    <div class="btns" style="margin-top:26px">
+      <a class="btn" href="https://karimbdl.github.io/writeups/" target="_blank" rel="noopener">Tous les writeups ↗</a>
+      <a class="btn" href="https://github.com/Karimbdl/writeups" target="_blank" rel="noopener">Dépôt GitHub ↗</a>
     </div>
   </div>
 </section>
@@ -323,51 +465,82 @@
 <!-- PARCOURS -->
 <section id="parcours">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow" style="color:var(--accent)">02 — Parcours</div>
-      <h2>Formation et expérience</h2>
-      <div class="rule"></div>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Parcours</h2></div>
+    <p class="sec-sub">Quatre expériences en entreprise, de la base de données au SOC.</p>
+
+    <div class="exp">
+      <div class="job">
+        <div class="date">2026 → aujourd'hui</div>
+        <div>
+          <h3>Analyste SOC N1/N2 · stage</h3>
+          <div class="org">IPPSO</div>
+          <ul class="points">
+            <li>Surveillance et qualification des alertes N1/N2 sous Sekoia.io (SIEM/XDR), escalade selon la criticité</li>
+            <li>Traitement d'incidents à chaud et à froid, réponse à incident et forensic sous DFIR-IRIS : collecte d'artefacts, chronologie, rapport</li>
+            <li>Analyse de mails et de fichiers suspects (Cyberphish, Assemblyline), extraction d'IOC</li>
+            <li>Build et Run de l'EDR HarfangLab et de Sekoia.io : déploiement, intégration de sources, MCO</li>
+            <li>Orchestration et automatisation de tâches SOC sous n8n, user stories pour améliorer le SIEM/SOAR</li>
+            <li>Tickets clients SECaaS, administration de pare-feux Fortinet, développement d'un outil interne sécurisé</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="date">sept. 2024 → sept. 2025</div>
+        <div>
+          <h3>Assistant Cybersécurité · alternance</h3>
+          <div class="org">Solutek SI · Montpellier</div>
+          <p>Dans l'équipe sécurité : qualification et analyse d'incidents depuis le SIEM, rédaction de RETEX, documentation des processus de remédiation. Participation à la gestion des accès (IAM) et au suivi opérationnel des alertes.</p>
+        </div>
+      </div>
+      <div class="job">
+        <div class="date">déc. 2023 → mars 2024</div>
+        <div>
+          <h3>Assistant Administrateur Systèmes · stage</h3>
+          <div class="org">SP Confort · Saint-Aunès</div>
+          <p>Audit des configurations selon le référentiel CIS sur un parc de plus de 30 postes, durcissement des systèmes et scripts PowerShell pour déployer automatiquement les mesures de sécurité.</p>
+        </div>
+      </div>
+      <div class="job">
+        <div class="date">juin → août 2022</div>
+        <div>
+          <h3>Sécurisation de bases de données · stage</h3>
+          <div class="org">Smart Partner</div>
+          <p>Analyse de vulnérabilités sur des bases de données et rédaction de recommandations de remédiation.</p>
+        </div>
+      </div>
     </div>
 
-    <div class="sub-label">Expérience</div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-date">Sept. 2024 — Sept. 2025</div>
-        <h3>Assistant Cybersécurité — Alternance</h3>
-        <div class="tl-org">Solutek SI, Montpellier</div>
-        <p>Au sein de l'équipe sécurité : qualification et analyse d'incidents via le SIEM, rédaction de RETEX et documentation des processus de remédiation. Contribution à la gestion des accès (IAM) et au suivi opérationnel des alertes.</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">Déc. 2023 — Mars 2024</div>
-        <h3>Assistant Administrateur Systèmes — Stage</h3>
-        <div class="tl-org">SP Confort, Saint-Aunès</div>
-        <p>Audit des configurations sur référentiel CIS pour un parc de plus de 30 postes, durcissement des systèmes et développement de scripts PowerShell pour automatiser le déploiement des mesures de sécurité.</p>
-      </div>
-      <div class="tl-item">
-        <div class="tl-date">Juin — Août 2022</div>
-        <h3>Sécurisation de bases de données — Stage</h3>
-        <div class="tl-org">Smart Partner</div>
-        <p>Analyse de vulnérabilités sur bases de données et rédaction de recommandations de remédiation.</p>
-      </div>
-    </div>
-
-    <div class="sub-label">Formation</div>
-    <div class="edu-grid">
-      <div class="edu">
-        <div class="tl-date">Sept. 2025 — Présent</div>
+    <div class="sub-title">// formation</div>
+    <div class="edu">
+      <div class="edu-card">
+        <div class="date">sept. 2025 → 2027</div>
         <h3>Master Expert en Cybersécurité</h3>
-        <div class="tl-org">EPSI Montpellier — Bac+5</div>
+        <div class="org">EPSI Montpellier · Bac+5</div>
       </div>
-      <div class="edu">
-        <div class="tl-date">Sept. 2022 — Sept. 2025</div>
+      <div class="edu-card">
+        <div class="date">sept. 2022 → sept. 2025</div>
         <h3>Bachelor Administration Systèmes, Réseaux et Bases de données</h3>
-        <div class="tl-org">EPSI</div>
+        <div class="org">EPSI · Bac+3</div>
       </div>
     </div>
 
-    <div class="rythme">
-      <div class="label">Rythme d'alternance</div>
-      <p>Deux semaines en entreprise, une semaine en école. Disponible début septembre 2026, pour un contrat d'un an. Permis B.</p>
+    <div class="sub-title">// certifications</div>
+    <div class="certs">
+      <div class="cert">
+        <div class="date">2026</div>
+        <h3>Fortinet NSE 1, NSE 2, NSE 3</h3>
+        <div class="org">FortiGate Operator</div>
+      </div>
+      <div class="cert">
+        <div class="date">2026</div>
+        <h3>AI Fluency: Framework and Foundations</h3>
+        <div class="org">Anthropic Academy</div>
+      </div>
+      <div class="cert">
+        <div class="date wip">en cours</div>
+        <h3>Junior Cybersecurity Analyst</h3>
+        <div class="org">Cisco Networking Academy</div>
+      </div>
     </div>
   </div>
 </section>
@@ -375,33 +548,32 @@
 <!-- COMPETENCES -->
 <section id="competences">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow" style="color:var(--accent)">03 — Compétences</div>
-      <h2>Ce que je sais faire</h2>
-      <div class="rule"></div>
-    </div>
-    <div class="skill-grid" style="margin-top:44px">
-      <div class="skill-card">
-        <h3>Détection &amp; analyse</h3>
-        <div class="chips">
-          <span class="chip">SIEM Wazuh</span><span class="chip">ELK</span><span class="chip">Qualification d'alertes</span>
-          <span class="chip">MITRE ATT&amp;CK</span><span class="chip">OWASP</span>
-          <span class="chip">Investigation d'incidents</span><span class="chip">RETEX</span>
-        </div>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Compétences</h2></div>
+    <p class="sec-sub">Ce que j'utilise en entreprise ou dans les projets ci-dessus.</p>
+    <div class="skills">
+      <div class="skill">
+        <h3><span class="mono">01</span>SIEM / XDR / EDR</h3>
+        <div class="stack"><span>Sekoia.io</span><span>HarfangLab</span><span>Wazuh</span><span>ELK</span><span>Grafana</span><span>Loki</span><span>Prometheus</span><span>Sigma</span></div>
       </div>
-      <div class="skill-card">
-        <h3>Engineering &amp; scripting</h3>
-        <div class="chips">
-          <span class="chip">Python</span><span class="chip">Bash</span><span class="chip">PowerShell</span>
-          <span class="chip">Automatisation</span><span class="chip">Intégration de logs</span><span class="chip">Git</span>
-        </div>
+      <div class="skill">
+        <h3><span class="mono">02</span>Réponse à incident</h3>
+        <div class="stack"><span>DFIR-IRIS</span><span>Assemblyline</span><span>Cyberphish</span><span>analyse d'IOC</span><span>chronologie</span><span>RETEX</span></div>
       </div>
-      <div class="skill-card">
-        <h3>Systèmes &amp; réseaux</h3>
-        <div class="chips">
-          <span class="chip">Linux</span><span class="chip">Windows Server</span><span class="chip">Active Directory</span>
-          <span class="chip">TCP/IP</span><span class="chip">DNS</span><span class="chip">HTTP</span><span class="chip">TLS</span><span class="chip">IAM</span>
-        </div>
+      <div class="skill">
+        <h3><span class="mono">03</span>SOAR &amp; scripting</h3>
+        <div class="stack"><span>n8n</span><span>Python</span><span>PowerShell</span><span>Bash</span><span>API REST</span><span>Git</span><span>GitHub Actions</span></div>
+      </div>
+      <div class="skill">
+        <h3><span class="mono">04</span>Pentest</h3>
+        <div class="stack"><span>Burp Suite</span><span>sqlmap</span><span>ffuf</span><span>gobuster</span><span>nikto</span><span>Nmap</span><span>Hydra</span><span>Kerberoasting</span><span>IDOR</span><span>httpx</span><span>OSINT</span></div>
+      </div>
+      <div class="skill">
+        <h3><span class="mono">05</span>Réseau, systèmes &amp; cloud</h3>
+        <div class="stack"><span>Fortinet FortiGate</span><span>WAF ModSecurity</span><span>TCP/IP</span><span>DNS</span><span>TLS</span><span>Windows Server</span><span>Active Directory</span><span>Linux</span><span>Docker</span><span>Oracle Cloud</span></div>
+      </div>
+      <div class="skill">
+        <h3><span class="mono">06</span>Référentiels &amp; méthodes</h3>
+        <div class="stack"><span>MITRE ATT&amp;CK</span><span>OWASP Top 10</span><span>CIS</span><span>EBIOS RM</span><span>PCA/PRA</span><span>NIS2</span><span>DORA</span><span>Agile</span></div>
       </div>
     </div>
   </div>
@@ -411,83 +583,95 @@
 <section id="contact">
   <div class="wrap">
     <div class="contact">
-      <h2>Travaillons ensemble.</h2>
-      <p class="contact-lead">Disponible pour un échange. Je réponds sous 24 heures.</p>
-      <div class="contact-rows">
-        <div class="c-row"><span class="label">Email</span><a href="mailto:karim.bdl1@outlook.fr">karim.bdl1@outlook.fr</a></div>
-        <div class="c-row"><span class="label">Téléphone</span><a href="tel:+33760445830">07 60 44 58 30</a></div>
-        <div class="c-row"><span class="label">GitHub</span><a href="https://github.com/Karimbdl" target="_blank" rel="noopener">Karimbdl</a></div>
-        <div class="c-row"><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/karim-boudali" target="_blank" rel="noopener">karim-boudali</a></div>
-        <div class="c-row"><span class="label">TryHackMe</span><a href="https://tryhackme.com/p/Tenzhen21" target="_blank" rel="noopener">Tenzhen21</a></div>
+      <div>
+        <div class="sec-head"><span class="sec-num">05</span></div>
+        <h2>Parlons de votre SOC.</h2>
+        <p class="lead">Je cherche un stage de fin d'études de Master 2 en Île-de-France, en SOC, CERT/CSIRT, DFIR ou ingénierie SOAR. Je réponds sous 24 heures.</p>
+        <div class="btns">
+          <a class="btn primary" href="mailto:karim.bdl1@outlook.fr">M'écrire</a>
+        </div>
+        <div class="sub-title" style="margin:34px 0 12px">// CV selon le poste</div>
+        <div class="btns" style="margin-top:0">
+          <a class="btn" href="CV_Karim_Boudali_SOC.pdf" target="_blank" rel="noopener">SOC</a>
+          <a class="btn" href="CV_Karim_Boudali_DFIR-SOAR.pdf" target="_blank" rel="noopener">DFIR / SOAR</a>
+          <a class="btn" href="CV_Karim_Boudali_Pentest.pdf" target="_blank" rel="noopener">Pentest</a>
+        </div>
+      </div>
+      <div class="clist">
+        <a href="mailto:karim.bdl1@outlook.fr"><span>email</span><span>karim.bdl1@outlook.fr</span></a>
+        <a href="tel:+33760445830"><span>tél.</span><span>07 60 44 58 30</span></a>
+        <a href="https://www.linkedin.com/in/karim-boudali" target="_blank" rel="noopener"><span>linkedin</span><span>karim-boudali ↗</span></a>
+        <a href="https://github.com/Karimbdl" target="_blank" rel="noopener"><span>github</span><span>Karimbdl ↗</span></a>
+        <a href="https://tryhackme.com/p/Tenzhen21" target="_blank" rel="noopener"><span>tryhackme</span><span>Tenzhen21 · top 7% ↗</span></a>
       </div>
     </div>
   </div>
 </section>
 
+</main>
+
 <footer>
-  <div class="wrap foot">
-    <span>Karim Boudali — Châtillon, France</span>
-    <span>Portfolio mis à jour en 2026</span>
+  <div class="wrap">
+    <span>© 2026 Karim Boudali · Châtillon</span>
+    <span>exit 0</span>
   </div>
 </footer>
 
 <script>
-  const projects = [
-    {cat:"soc",   label:"SOC & Détection", status:"encours", statusTxt:"En cours",   title:"Pipeline de détection SIEM & règles Sigma", desc:"Ingestion de logs Windows/Linux dans Wazuh, 8 à 10 règles de détection écrites et documentées avec leur scénario d'attaque.", tech:"Wazuh · ELK · Sigma"},
-    {cat:"soc",   label:"SOC & Détection", status:"encours", statusTxt:"En cours",   title:"Home lab de détection & simulation d'attaques", desc:"Rejeu de techniques d'attaquant avec Atomic Red Team pour mesurer ce que le SIEM détecte réellement, et produire une matrice de couverture ATT&CK.", tech:"Atomic Red Team · MITRE ATT&CK · Wazuh"},
-    {cat:"soc",   label:"SOC & Détection", status:"realise", statusTxt:"Réalisé",    title:"Playbook de réponse à incident", desc:"Procédure complète pour une compromission par phishing suivie d'un mouvement latéral, calée sur le cycle NIST.", tech:"NIST SP 800-61 · MITRE ATT&CK · RETEX"},
-    {cat:"grc",   label:"GRC", status:"realise", statusTxt:"Réalisé",    title:"Analyse de risques EBIOS Risk Manager", desc:"Analyse complète menée avec la méthode de l'ANSSI : socle de sécurité, sources de risque, scénarios stratégiques et opérationnels, plan de traitement.", tech:"EBIOS RM · ANSSI · ISO 27005"},
-    {cat:"grc",   label:"GRC", status:"realise", statusTxt:"Réalisé",    title:"Mise en conformité ISO 27001 — SoA & politiques", desc:"Déclaration d'applicabilité sur les 93 mesures de l'Annexe A, complétée par quatre politiques de sécurité rédigées.", tech:"ISO/IEC 27001:2022 · Annexe A · SoA"},
-    {cat:"grc",   label:"GRC", status:"realise", statusTxt:"Réalisé",    title:"Cartographie de conformité NIS2 & RGPD", desc:"Lecture croisée des obligations NIS2 et RGPD pour une entreprise type, avec plan d'action de mise en conformité.", tech:"NIS2 · RGPD · ANSSI"},
-    {cat:"red",   label:"Red Team", status:"encours", statusTxt:"En cours",   title:"Lab Active Directory offensif — GOAD", desc:"Déroulé d'attaques Active Directory complètes sur le lab GOAD, chaque chaîne accompagnée d'un write-up et de sa contrepartie défensive.", tech:"GOAD · BloodHound · Impacket"},
-    {cat:"red",   label:"Red Team", status:"realise", statusTxt:"Réalisé",    title:"Développement d'un outil offensif", desc:"Un outil écrit de zéro en Python — scanner ou générateur de charge utile — pour comprendre les mécanismes plutôt que de se limiter à lancer des binaires.", tech:"Python · Sockets · Git"},
-    {cat:"red",   label:"Red Team", status:"realise", statusTxt:"Réalisé",    title:"Campagne de phishing simulée en lab", desc:"Campagne pédagogique montée avec GoPhish sur des cibles de test, avec mesure du taux de clic et restitution de sensibilisation.", tech:"GoPhish · SMTP · DNS"},
-    {cat:"cloud", label:"Cloud Security", status:"encours", statusTxt:"En cours",   title:"Audit de sécurité cloud avec Prowler", desc:"Audit d'un environnement cloud sur référentiel CIS, analyse des findings et rapport de remédiation priorisé.", tech:"Prowler · AzureGoat · CIS Benchmark"},
-    {cat:"cloud", label:"Cloud Security", status:"realise", statusTxt:"Réalisé",    title:"Infrastructure vulnérable puis durcissement en IaC", desc:"Déploiement Terraform d'une infrastructure volontairement mal configurée, exploitation des failles, puis correction versionnée en code.", tech:"Terraform · AWS · Azure"},
-    {cat:"cloud", label:"Cloud Security", status:"realise", statusTxt:"Réalisé",    title:"Détection de menaces cloud", desc:"Journalisation cloud configurée et règles de détection écrites pour les accès anormaux, l'exfiltration et l'escalade de privilèges IAM.", tech:"CloudTrail · Microsoft Sentinel · KQL"},
-    {cat:"iam",   label:"IAM", status:"realise", statusTxt:"Réalisé",    title:"SSO et fédération d'identité avec Keycloak", desc:"Authentification unique SAML et OIDC entre plusieurs applications, avec MFA et gestion des rôles.", tech:"Keycloak · OIDC · SAML"},
-    {cat:"iam",   label:"IAM", status:"realise", statusTxt:"Réalisé",    title:"Modèle de contrôle d'accès RBAC / ABAC", desc:"Conception d'un modèle d'habilitations complet : rôles, permissions, séparation des tâches, puis implémentation.", tech:"RBAC · ABAC · Keycloak"},
-    {cat:"iam",   label:"IAM", status:"encours", statusTxt:"En cours",   title:"Audit et durcissement d'annuaire AD / Entra ID", desc:"Revue d'un annuaire avec PingCastle et ScubaGear : comptes dormants, privilèges excessifs, politique de mots de passe, plan de remédiation.", tech:"PingCastle · ScubaGear · Active Directory"}
+  // Writeups TryHackMe. Pour publier un writeup, mettre son URL dans `link`
+  // (GitHub, Medium, page du site...). Sans lien, la carte s'affiche sans bouton.
+  const W = "https://karimbdl.github.io/writeups/";
+  const writeups = [
+    { room:"Blue",                  cat:"Windows", desc:"EternalBlue (MS17-010) jusqu'à un accès SYSTEM, puis dump des hashes NTLM.", tags:["MS17-010","Metasploit","NTLM"], link:W+"blue.html" },
+    { room:"Kenobi",                cat:"Linux",   desc:"ProFTPD mod_copy et partage NFS pour l'accès initial, élévation par détournement du PATH.", tags:["ProFTPD","NFS","PATH hijacking"], link:W+"kenobi.html" },
+    { room:"Vulnversity",           cat:"Web",     desc:"Contournement d'un filtre d'upload avec une extension .phtml, élévation via systemctl en SUID.", tags:["upload","reverse shell","SUID"], link:W+"vulnversity.html" },
+    { room:"Basic Pentesting",      cat:"Linux",   desc:"Ghostcat (CVE-2020-1938), portage d'un exploit, puis pivots successifs en SSH.", tags:["CVE-2020-1938","Tomcat","SSH"], link:W+"basic-pentesting.html" },
+    { room:"Ignite",                cat:"Web",     desc:"RCE sur FUEL CMS (CVE-2018-16763), puis root grâce à un mot de passe réutilisé.", tags:["CVE-2018-16763","RCE","credentials"], link:W+"ignite.html" },
+    { room:"Pickle Rick",           cat:"Web",     desc:"Énumération web, injection de commande, puis élévation grâce à une règle sudo trop permissive.", tags:["énumération","injection","sudo"], link:W+"pickle-rick.html" },
+    { room:"Guided Pentest · Web",  cat:"Web",     desc:"Chaîne complète : IDOR, réinitialisation de mot de passe cassée, upload, puis RCE.", tags:["IDOR","reset","RCE"], link:W+"guided-pentest-web.html" },
+    { room:"Guided Pentest · Infra",cat:"Infra",   desc:"Backdoor UnrealIRCd (CVE-2010-2075) exploitée, puis rédaction du rapport.", tags:["CVE-2010-2075","IRC","reporting"], link:W+"guided-pentest-infra.html" }
   ];
 
-  const grid = document.getElementById('grid');
-  function render(cat){
-    grid.innerHTML = projects
-      .filter(p => cat === 'all' || p.cat === cat)
-      .map(p => `
-        <article class="card">
-          <div class="card-top">
-            <span class="card-cat">${p.label}</span>
-            <span class="badge ${p.status}">${p.statusTxt}</span>
-          </div>
-          <h3>${p.title}</h3>
-          <p>${p.desc}</p>
-          <div class="card-foot">
-            <span class="card-tech">${p.tech}</span>
-            <a class="detail" href="#contact">Détail →</a>
-          </div>
-        </article>`).join('');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.getElementById('wgrid').innerHTML = writeups.map(w => `
+    <article class="wcard">
+      <div class="wtop"><span class="pill">${esc(w.cat)}</span><span class="wsrc">TryHackMe</span></div>
+      <h3>${esc(w.room)}</h3>
+      <p>${esc(w.desc)}</p>
+      <div class="wfoot">
+        <div class="stack">${w.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+        ${w.link ? `<a class="wlink" href="${esc(w.link)}" target="_blank" rel="noopener">writeup ↗</a>` : ''}
+      </div>
+    </article>`).join('');
+
+  // Sélecteur de thème
+  const mq = window.matchMedia('(prefers-color-scheme: light)');
+  const themeBtns = document.querySelectorAll('[data-theme-choice]');
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  function getPref(){ try { return localStorage.getItem('theme') || 'auto'; } catch(e){ return 'auto'; } }
+  function applyTheme(pref){
+    const light = pref === 'light' || (pref === 'auto' && mq.matches);
+    document.documentElement.setAttribute('data-theme', light ? 'light' : 'dark');
+    metaTheme.setAttribute('content', light ? '#f5f7fa' : '#0b0f14');
+    themeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === pref)));
   }
-  render('all');
+  themeBtns.forEach(b => b.addEventListener('click', () => {
+    try { localStorage.setItem('theme', b.dataset.themeChoice); } catch(e){}
+    applyTheme(b.dataset.themeChoice);
+  }));
+  mq.addEventListener('change', () => { if (getPref() === 'auto') applyTheme('auto'); });
+  applyTheme(getPref());
 
-  document.querySelectorAll('.tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      render(tab.dataset.cat);
-    });
-  });
-
-  // mobile menu
   const burger = document.getElementById('burger');
   const navlinks = document.getElementById('navlinks');
-  burger.addEventListener('click', () => navlinks.classList.toggle('open'));
-  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navlinks.classList.remove('open')));
-
-  // FR/EN toggle placeholder (site is FR — button reflects current language)
-  document.getElementById('langBtn').addEventListener('click', function(){
-    this.textContent = this.textContent === 'FR' ? 'EN' : 'FR';
+  burger.addEventListener('click', () => {
+    const open = navlinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
   });
+  navlinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navlinks.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
 </script>
 </body>
 </html>
